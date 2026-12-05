@@ -1,0 +1,15 @@
+%% Activity Diagram - Logout (AuthController::logout, Auth::logout)
+flowchart TD
+    S(("Mulai")) --> A1["Pengguna menekan tombol profil pada topbar"]
+    A1 --> A2["Sistem menampilkan dropdown profil:<br/>Akun saya, Pengaturan sistem, Keluar"]
+    A2 --> A3["Pengguna memilih Keluar"]
+    A3 --> D1{"Token CSRF<br/>valid?"}
+    D1 -- "Tidak" --> E1["Sistem menampilkan halaman galat 419<br/>Sesi formulir berakhir"]
+    E1 --> F(("Selesai"))
+    D1 -- "Ya" --> D2{"Sesi masih aktif?<br/>Auth::check"}
+    D2 -- "Ya" --> A4["Sistem mencatat logout pada log aktivitas"]
+    D2 -- "Tidak" --> A5
+    A4 --> A5["Sistem mengosongkan data sesi, menghapus cookie sesi,<br/>dan menghancurkan sesi"]
+    A5 --> A6["Sistem memulai sesi baru dan menyiapkan pesan<br/>Anda telah keluar dari sistem"]
+    A6 --> A7["Sistem mengarahkan ke halaman Masuk"]
+    A7 --> F

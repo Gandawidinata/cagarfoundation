@@ -1,0 +1,121 @@
+%% Sequence Diagram - Penilaian dan Seleksi SAW (input skor, perhitungan SAW, kuota, keputusan)
+sequenceDiagram
+    autonumber
+    actor P as Petugas Penilai
+    actor G as Pengurus
+    participant B as Browser
+    participant R as index.php (router)
+    participant C as AssessmentController
+    participant A as Auth
+    participant S as SelectionService
+    participant W as SAWService
+    participant M as Batch / Alternative / Criterion
+    participant L as ActivityLog
+    participant DB as SQLite
+
+    Note over P,DB: Membuka halaman tahapan (izin assessment.view, semua peran)
+    P->>B: Memilih menu Penilaian dan Seleksi SAW
+    B->>R: GET index.php?r=assessments&step=1
+    R->>C: index()
+    C->>A: Auth::authorize(assessment.view)
+    C->>M: Batch::current()
+    C->>S: preview(batch)
+    S->>S: gather(batch)
+    S->>M: Criterion::activeVersion() dan Criterion::all()
+    S->>DB: SELECT alternatives dan assessments pada batch
+    DB-->>S: alternatif beserta skor
+    S->>W: calculate(eligible, criteria, options)
+    W-->>S: hasil pratinjau (normalisasi, preferensi, peringkat)
+    S-->>C: data, result, error
+    C->>S: latestRun(batchId)
+    C-->>B: view assessments/index (tahap 1 sampai 6)
+    B-->>P: Menampilkan tahap Penilaian Alternatif
+
+    Note over P,DB: Tahap 1 - input penilaian (izin assessment.input)
+    P->>B: Mengisi skor C1-C8, menekan Simpan penilaian
+    B->>R: POST index.php?r=assessments/save
+    R->>R: verify_csrf()
+    R->>C: saveScores()
+    C->>A: Auth::authorize(assessment.input)
+    C->>M: Alternative::find(alternative_id)
+    C->>S: saveScores(alternative, scores, userId)
+    alt Skor belum lengkap atau di luar 1-5
+        S-->>C: daftar kesalahan
+        C-->>B: redirect ke assessments step 1 dengan pesan kesalahan
+    else Skor valid
+        S->>DB: BEGIN TRANSACTION
+        S->>DB: INSERT INTO assessments ON CONFLICT DO UPDATE
+        S->>DB: COMMIT
+        S->>L: ActivityLog::record(penilaian_simpan / penilaian_koreksi)
+        S-->>C: tanpa kesalahan
+        C-->>B: redirect ke assessments step 1
+        B-->>P: Menampilkan pesan Penilaian disimpan
+    end
+
+    Note over P,DB: Tahap 5 - menjalankan perhitungan SAW (izin saw.run)
+    P->>B: Menekan Jalankan perhitungan SAW
+    B->>R: POST index.php?r=assessments/run
+    R->>C: run()
+    C->>A: Auth::authorize(saw.run)
+    C->>S: run(batch, userId)
+    S->>S: gather(batch) memisahkan eligible dan excluded
+    alt Versi bobot tidak ada atau tidak ada alternatif layak
+        S-->>C: InvalidArgumentException
+        C-->>B: redirect ke assessments step 5 dengan pesan Perhitungan tidak dijalankan
+    else Data siap dihitung
+        S->>W: calculate(eligible, criteria, quota, tie_breaker)
+        W->>W: validateCriteria() dan validateScores()
+        W->>W: Nilai acuan max / min, normalisasi, perkalian bobot, nilai preferensi
+        W->>W: rank() menentukan peringkat dan within_quota
+        W-->>S: result
+        S->>DB: BEGIN TRANSACTION
+        S->>DB: UPDATE calculation_runs SET is_latest = 0
+        S->>DB: INSERT INTO calculation_runs
+        S->>DB: INSERT INTO normalization_results
+        S->>DB: INSERT INTO preference_results
+        S->>DB: COMMIT
+        S-->>C: runId
+        C->>S: latestRun(batchId)
+        C->>L: ActivityLog::record(saw_hitung)
+        L->>DB: INSERT INTO activity_logs
+        C-->>B: redirect ke assessments step 5
+        B-->>P: Menampilkan tabel pemeringkatan dan status rekomendasi
+    end
+
+    Note over G,DB: Tahap 6 - mengatur kuota (izin decision.manage)
+    G->>B: Mengisi jumlah penerima, menekan Simpan kuota
+    B->>R: POST index.php?r=assessments/quota
+    R->>C: quota()
+    C->>A: Auth::authorize(decision.manage)
+    C->>S: setQuota(batch, quota)
+    S->>M: Batch::setQuota(id, quota)
+    M->>DB: UPDATE donation_batches SET quota
+    S->>DB: UPDATE preference_results SET within_quota
+    S->>DB: UPDATE calculation_runs SET quota_snapshot
+    C->>L: ActivityLog::record(kuota_ubah)
+    C-->>B: redirect ke assessments step 6
+    B-->>G: Menampilkan kuota dan rekomendasi terbaru
+
+    Note over G,DB: Tahap 6 - menyetujui atau menolak (izin decision.manage)
+    G->>B: Memilih Setujui atau Tolak, mengisi keterangan
+    B->>R: POST index.php?r=assessments/decide
+    R->>C: decide()
+    C->>A: Auth::authorize(decision.manage)
+    C->>S: latestRun(batchId)
+    C->>S: isStale(batch, run)
+    alt Belum ada hasil atau data berubah
+        C-->>B: redirect ke assessments step 6 dengan pesan kesalahan
+    else Hasil perhitungan masih berlaku
+        C->>S: results(runId)
+        S->>DB: SELECT preference_results JOIN alternatives LEFT JOIN donation_decisions
+        DB-->>S: hasil pemeringkatan
+        C->>S: decide(run, alternativeId, status, note, userId)
+        S->>DB: BEGIN TRANSACTION
+        S->>DB: UPDATE donation_decisions SET is_current = 0
+        S->>DB: INSERT INTO donation_decisions
+        S->>DB: COMMIT
+        C->>L: ActivityLog::record(keputusan)
+        L->>DB: INSERT INTO activity_logs
+        C-->>B: redirect ke assessments step 6
+        B-->>G: Menampilkan status keputusan dan riwayatnya
+    end

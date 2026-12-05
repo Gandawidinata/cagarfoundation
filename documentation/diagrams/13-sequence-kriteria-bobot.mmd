@@ -1,0 +1,75 @@
+%% Sequence Diagram - Kriteria dan Bobot
+sequenceDiagram
+    autonumber
+    actor U as Administrator
+    participant B as Browser
+    participant R as index.php (router)
+    participant C as CriteriaController
+    participant A as Auth
+    participant CR as Criterion
+    participant L as ActivityLog
+    participant DB as SQLite
+
+    Note over U,DB: Menampilkan kriteria (izin criteria.view, berlaku untuk semua peran)
+    U->>B: Memilih menu Kriteria dan Bobot
+    B->>R: GET index.php?r=criteria
+    R->>C: index()
+    C->>A: Auth::authorize(criteria.view)
+    C->>CR: Criterion::all()
+    CR->>DB: SELECT criteria JOIN weight_details (versi aktif)
+    DB-->>CR: delapan kriteria dan bobot
+    C->>CR: Criterion::activeVersion()
+    CR->>DB: SELECT * FROM weight_versions WHERE is_active = 1
+    DB-->>CR: versi bobot aktif
+    C->>CR: Criterion::subcriteria()
+    CR->>DB: SELECT * FROM subcriteria
+    C->>CR: Criterion::versions()
+    CR->>DB: SELECT weight_versions dan weight_details
+    DB-->>CR: riwayat versi bobot
+    C->>A: Auth::can(criteria.manage)
+    A-->>C: true untuk Administrator
+    C-->>B: view criteria/index
+    B-->>U: Menampilkan daftar kriteria dan formulir Ubah bobot
+
+    Note over U,DB: Menyimpan bobot baru (izin criteria.manage)
+    U->>B: Mengisi bobot, nama versi, alasan perubahan, menekan simpan
+    B->>R: POST index.php?r=criteria/weights
+    R->>R: verify_csrf()
+    R->>C: saveWeights()
+    C->>A: Auth::authorize(criteria.manage)
+    C->>CR: Criterion::validateWeights(input)
+    CR->>DB: SELECT criteria (daftar kriteria)
+    CR-->>C: weights, errors, total
+    alt Bobot tidak valid atau total bukan 1,00
+        C-->>B: keep_old() lalu redirect ke criteria
+        B-->>U: Menampilkan pesan Bobot tidak disimpan
+    else Bobot sama dengan versi aktif
+        C-->>B: redirect ke criteria dengan peringatan
+        B-->>U: Menampilkan pesan versi baru tidak dibuat
+    else Bobot valid dan berubah
+        C->>CR: Criterion::saveWeights(weights, label, note, userId)
+        CR->>DB: BEGIN TRANSACTION
+        CR->>DB: UPDATE weight_versions SET is_active = 0
+        CR->>DB: INSERT INTO weight_versions (versi baru, aktif)
+        CR->>DB: INSERT INTO weight_details (delapan baris)
+        CR->>DB: COMMIT
+        CR-->>C: nomor versi baru
+        C->>L: ActivityLog::record(bobot_ubah)
+        L->>DB: INSERT INTO activity_logs
+        C-->>B: redirect ke criteria
+        B-->>U: Menampilkan pesan bobot versi baru disimpan dan diaktifkan
+    end
+
+    Note over U,DB: Memperbarui rubrik skor (izin criteria.manage)
+    U->>B: Mengubah keterangan skor 1-5 pada tab Subkriteria dan skala
+    B->>R: POST index.php?r=criteria/subcriteria
+    R->>C: updateSubcriteria()
+    C->>A: Auth::authorize(criteria.manage)
+    C->>CR: Criterion::find(id)
+    CR->>DB: SELECT * FROM criteria WHERE id = ?
+    C->>CR: Criterion::updateSubcriteria(criterionId, labels)
+    CR->>DB: UPDATE subcriteria SET label
+    C->>L: ActivityLog::record(subkriteria_ubah)
+    L->>DB: INSERT INTO activity_logs
+    C-->>B: redirect ke criteria (tab subkriteria)
+    B-->>U: Menampilkan rubrik skor terbaru

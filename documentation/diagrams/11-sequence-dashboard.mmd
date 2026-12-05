@@ -1,0 +1,59 @@
+%% Sequence Diagram - Dashboard
+sequenceDiagram
+    autonumber
+    actor U as Pengguna
+    participant B as Browser
+    participant R as index.php (router)
+    participant C as DashboardController
+    participant A as Auth
+    participant S as SelectionService
+    participant BT as Batch
+    participant AL as Alternative
+    participant CR as Criterion
+    participant L as ActivityLog
+    participant DB as SQLite
+
+    U->>B: Memilih menu Dashboard
+    B->>R: GET index.php?r=dashboard
+    R->>A: Auth::start()
+    R->>C: index()
+    C->>A: Auth::requireLogin()
+    alt Belum login
+        A-->>B: redirect ke login
+    else Sudah login
+        C->>BT: Batch::current()
+        BT->>DB: SELECT * FROM donation_batches
+        DB-->>BT: batch aktif
+        BT-->>C: batch
+        C->>AL: Alternative::counts()
+        AL->>DB: SELECT COUNT(*) FROM alternatives per status
+        DB-->>AL: jumlah per status kelayakan
+        AL-->>C: counts
+        C->>DB: SELECT COUNT(*) alternatif dengan skor lengkap (assessments)
+        DB-->>C: jumlah alternatif dinilai
+        C->>DB: SELECT COUNT(*) FROM donation_decisions berstatus disetujui
+        DB-->>C: jumlah keputusan disetujui
+        C->>CR: Criterion::all()
+        CR->>DB: SELECT criteria JOIN weight_details (versi aktif)
+        DB-->>CR: delapan kriteria dan bobot
+        CR-->>C: criteria
+        C->>S: latestRun(batchId)
+        S->>DB: SELECT FROM calculation_runs WHERE is_latest = 1
+        DB-->>S: perhitungan terakhir atau kosong
+        S-->>C: run
+        opt Ada perhitungan tersimpan
+            C->>S: results(runId)
+            S->>DB: SELECT preference_results JOIN alternatives LEFT JOIN donation_decisions
+            DB-->>S: hasil pemeringkatan
+            S-->>C: results (lima teratas dipakai)
+            C->>S: isStale(batch, run)
+            S->>S: gather(batch) lalu bandingkan input_hash
+            S-->>C: true atau false
+        end
+        C->>L: ActivityLog::recent(7)
+        L->>DB: SELECT FROM activity_logs
+        DB-->>L: aktivitas terbaru
+        L-->>C: activities
+        C-->>B: view dashboard/index
+        B-->>U: Menampilkan kartu ringkasan, lima prioritas, grafik, dan aktivitas terbaru
+    end

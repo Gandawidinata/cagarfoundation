@@ -1,0 +1,52 @@
+%% Activity Diagram - Penilaian dan Seleksi SAW, enam tahap (AssessmentController, SelectionService, SAWService)
+flowchart TD
+    S(("Mulai")) --> A1["Pengguna memilih menu Penilaian dan Seleksi SAW"]
+    A1 --> D0{"Memiliki izin<br/>assessment.view?"}
+    D0 -- "Tidak" --> E0["Sistem menampilkan halaman galat 403"]
+    E0 --> F(("Selesai"))
+    D0 -- "Ya" --> A2["Sistem menghimpun data batch dan menghitung pratinjau<br/>SelectionService::preview"]
+
+    A2 --> T1["Tahap 1 - Penilaian Alternatif:<br/>daftar alternatif, skor C1 sampai C8,<br/>kelengkapan, status kelayakan"]
+    T1 --> D1{"Pengguna adalah<br/>Petugas Penilai?"}
+    D1 -- "Ya" --> B1["Petugas Penilai mengisi skor 1 sampai 5<br/>untuk delapan kriteria"]
+    B1 --> D2{"Seluruh skor terisi<br/>dan bernilai 1 sampai 5?"}
+    D2 -- "Tidak" --> B2["Sistem menampilkan pesan Penilaian tidak disimpan"]
+    B2 --> B1
+    D2 -- "Ya" --> B3["Sistem menyimpan skor ke tabel assessments<br/>dan mencatat koreksi pada log aktivitas"]
+    B3 --> T2
+    D1 -- "Tidak" --> T2
+
+    T2["Tahap 2 - Matriks Keputusan:<br/>hanya alternatif layak dengan skor lengkap"]
+    T2 --> D3{"Ada alternatif layak<br/>dengan skor lengkap?"}
+    D3 -- "Tidak" --> B4["Sistem menampilkan keterangan matriks belum terbentuk<br/>dan daftar alternatif yang tidak ikut diperingkat"]
+    B4 --> T1
+    D3 -- "Ya" --> T3["Tahap 3 - Normalisasi Matriks:<br/>benefit r = x / max, cost r = min / x"]
+    T3 --> T4["Tahap 4 - Nilai Preferensi:<br/>V = jumlah bobot dikali nilai normalisasi"]
+    T4 --> T5["Tahap 5 - Pemeringkatan"]
+
+    T5 --> D4{"Pengguna adalah<br/>Petugas Penilai?"}
+    D4 -- "Ya" --> C1["Petugas Penilai menekan tombol<br/>Jalankan perhitungan SAW"]
+    C1 --> D5{"Versi bobot aktif tersedia,<br/>total bobot 1,00, dan ada<br/>alternatif layak?"}
+    D5 -- "Tidak" --> C2["Sistem menampilkan pesan<br/>Perhitungan tidak dijalankan"]
+    C2 --> T5
+    D5 -- "Ya" --> C3["Sistem menghitung SAW dan menyimpan calculation_runs,<br/>normalization_results, preference_results<br/>dalam satu transaction"]
+    C3 --> C4["Sistem menampilkan peringkat, nilai preferensi,<br/>dan status rekomendasi sesuai kuota"]
+    D4 -- "Tidak" --> C4
+
+    C4 --> T6["Tahap 6 - Keputusan Penerima"]
+    T6 --> D6{"Pengguna adalah<br/>Pengurus?"}
+    D6 -- "Tidak" --> G5["Sistem menampilkan keputusan<br/>dan riwayatnya tanpa tombol tindakan"]
+    G5 --> F
+    D6 -- "Ya" --> D7{"Tindakan Pengurus"}
+    D7 -- "Atur kuota" --> G1["Pengurus mengisi jumlah penerima"]
+    G1 --> G2["Sistem menyimpan kuota dan memperbarui<br/>tanda rekomendasi pada hasil terakhir"]
+    G2 --> T6
+    D7 -- "Setujui atau tolak" --> D8{"Hasil perhitungan ada<br/>dan data tidak berubah?"}
+    D8 -- "Tidak" --> G3["Sistem menolak dan meminta<br/>perhitungan dijalankan ulang"]
+    G3 --> F
+    D8 -- "Ya" --> D9{"Penolakan atau pembatalan<br/>tanpa keterangan?"}
+    D9 -- "Ya" --> G4["Sistem meminta keterangan keputusan"]
+    G4 --> D7
+    D9 -- "Tidak" --> G6["Sistem menandai keputusan lama tidak berlaku<br/>dan menyimpan keputusan baru<br/>pada donation_decisions"]
+    G6 --> G7["Sistem mencatat log aktivitas dan<br/>memperbarui ringkasan keputusan"]
+    G7 --> F

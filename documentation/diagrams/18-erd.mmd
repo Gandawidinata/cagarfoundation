@@ -1,0 +1,176 @@
+%% Entity Relationship Diagram - disusun dari database/schema.sql (15 tabel)
+erDiagram
+    users {
+        INTEGER id PK
+        TEXT username UK
+        TEXT password_hash
+        TEXT full_name
+        TEXT role "admin, penilai, pengurus"
+        INTEGER must_change_password
+        INTEGER is_active
+        TEXT last_login_at
+        TEXT created_at
+        TEXT updated_at
+    }
+    donation_batches {
+        INTEGER id PK
+        TEXT code UK
+        TEXT name
+        TEXT donation_type
+        INTEGER quota
+        TEXT period_label
+        TEXT notes
+        INTEGER is_active
+        TEXT created_at
+        TEXT updated_at
+    }
+    alternatives {
+        INTEGER id PK
+        TEXT code UK
+        TEXT name
+        TEXT need_type
+        INTEGER batch_id FK
+        TEXT eligibility_status "menunggu, layak, tidak_layak"
+        TEXT verification_note
+        INTEGER verified_by FK
+        TEXT verified_at
+        TEXT registered_at
+        INTEGER is_archived
+        TEXT created_at
+        TEXT updated_at
+    }
+    criteria {
+        INTEGER id PK
+        TEXT code UK
+        TEXT name
+        TEXT description
+        TEXT indicator
+        TEXT attribute "benefit, cost"
+        INTEGER sort_order
+        TEXT updated_at
+    }
+    subcriteria {
+        INTEGER id PK
+        INTEGER criterion_id FK
+        INTEGER score "1 sampai 5"
+        TEXT label
+        TEXT source "dokumen, rancangan"
+        TEXT updated_at
+    }
+    weight_versions {
+        INTEGER id PK
+        INTEGER version_no UK
+        TEXT label
+        TEXT note
+        INTEGER is_active
+        INTEGER created_by FK
+        TEXT created_at
+    }
+    weight_details {
+        INTEGER id PK
+        INTEGER weight_version_id FK
+        INTEGER criterion_id FK
+        REAL weight
+    }
+    assessments {
+        INTEGER id PK
+        INTEGER batch_id FK
+        INTEGER alternative_id FK
+        INTEGER criterion_id FK
+        INTEGER score "1 sampai 5"
+        INTEGER assessed_by FK
+        TEXT created_at
+        TEXT updated_at
+    }
+    calculation_runs {
+        INTEGER id PK
+        INTEGER batch_id FK
+        INTEGER weight_version_id FK
+        INTEGER run_by FK
+        INTEGER alternative_count
+        INTEGER excluded_count
+        INTEGER quota_snapshot
+        TEXT tie_breaker
+        INTEGER min_c5_score
+        TEXT input_hash
+        INTEGER is_latest
+        TEXT created_at
+    }
+    normalization_results {
+        INTEGER id PK
+        INTEGER run_id FK
+        INTEGER alternative_id FK
+        INTEGER criterion_id FK
+        INTEGER raw_score
+        INTEGER reference_value
+        REAL normalized_value
+        REAL weight
+        REAL weighted_value
+    }
+    preference_results {
+        INTEGER id PK
+        INTEGER run_id FK
+        INTEGER alternative_id FK
+        REAL preference_value
+        INTEGER rank
+        INTEGER position
+        INTEGER is_tied
+        INTEGER within_quota
+    }
+    donation_decisions {
+        INTEGER id PK
+        INTEGER run_id FK
+        INTEGER batch_id FK
+        INTEGER alternative_id FK
+        TEXT status "disetujui, tidak_disetujui, menunggu"
+        TEXT note
+        INTEGER decided_by FK
+        INTEGER is_current
+        TEXT decided_at
+    }
+    activity_logs {
+        INTEGER id PK
+        INTEGER user_id FK
+        TEXT action
+        TEXT entity
+        INTEGER entity_id
+        TEXT description
+        TEXT ip_address
+        TEXT created_at
+    }
+    system_settings {
+        TEXT setting_key PK
+        TEXT setting_value
+        TEXT updated_at
+    }
+    login_attempts {
+        INTEGER id PK
+        TEXT username
+        TEXT ip_address
+        INTEGER success
+        TEXT attempted_at
+    }
+
+    donation_batches ||--o{ alternatives : "memuat"
+    users |o--o{ alternatives : "memverifikasi"
+    criteria ||--o{ subcriteria : "memiliki rubrik"
+    users |o--o{ weight_versions : "membuat"
+    weight_versions ||--o{ weight_details : "terdiri atas"
+    criteria ||--o{ weight_details : "diberi bobot"
+    donation_batches ||--o{ assessments : "mencakup"
+    alternatives ||--o{ assessments : "dinilai"
+    criteria ||--o{ assessments : "menjadi dasar"
+    users |o--o{ assessments : "menilai"
+    donation_batches ||--o{ calculation_runs : "dihitung"
+    weight_versions ||--o{ calculation_runs : "dipakai"
+    users |o--o{ calculation_runs : "menjalankan"
+    calculation_runs ||--o{ normalization_results : "menghasilkan"
+    alternatives ||--o{ normalization_results : "dinormalisasi"
+    criteria ||--o{ normalization_results : "per kriteria"
+    calculation_runs ||--o{ preference_results : "menghasilkan"
+    alternatives ||--o{ preference_results : "diperingkat"
+    calculation_runs ||--o{ donation_decisions : "diputuskan"
+    donation_batches ||--o{ donation_decisions : "mencakup"
+    alternatives ||--o{ donation_decisions : "menerima keputusan"
+    users |o--o{ donation_decisions : "memutuskan"
+    users |o--o{ activity_logs : "melakukan"

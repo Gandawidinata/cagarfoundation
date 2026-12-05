@@ -1,0 +1,58 @@
+%% Sequence Diagram - Login
+sequenceDiagram
+    autonumber
+    actor U as Pengguna
+    participant B as Browser
+    participant R as index.php (router)
+    participant C as AuthController
+    participant A as Auth
+    participant M as User
+    participant L as ActivityLog
+    participant DB as SQLite
+
+    U->>B: Membuka alamat sistem
+    B->>R: GET index.php?r=login
+    R->>A: Auth::start()
+    R->>C: showLogin()
+    C->>A: Auth::check()
+    A-->>C: false
+    C-->>B: view auth/login (formulir Masuk)
+    U->>B: Mengisi nama pengguna dan kata sandi, menekan Masuk
+    B->>R: POST index.php?r=login/submit
+    R->>R: verify_csrf()
+    R->>C: login()
+    C->>C: Validasi isian dan format nama pengguna
+    alt Isian tidak valid
+        C-->>B: keep_old() lalu redirect ke login dengan pesan kesalahan
+    else Isian valid
+        C->>A: Auth::attempt(username, password)
+        A->>DB: SELECT COUNT(*) FROM login_attempts (gagal dalam 10 menit)
+        DB-->>A: jumlah percobaan gagal
+        alt Percobaan gagal mencapai 5 kali
+            A-->>C: ok = false (Terlalu banyak percobaan masuk)
+            C-->>B: redirect ke login dengan pesan kesalahan
+        else Belum terkunci
+            A->>M: User::findByUsername(username)
+            M->>DB: SELECT * FROM users WHERE username = ?
+            DB-->>M: baris pengguna
+            M-->>A: data pengguna atau null
+            A->>A: password_verify(password, password_hash)
+            A->>DB: INSERT INTO login_attempts
+            alt Kata sandi salah atau akun nonaktif
+                A->>L: ActivityLog::record(login_gagal)
+                L->>DB: INSERT INTO activity_logs
+                A-->>C: ok = false (Nama pengguna atau kata sandi tidak sesuai)
+                C-->>B: redirect ke login dengan pesan kesalahan
+                B-->>U: Menampilkan pesan kesalahan pada halaman Masuk
+            else Kredensial benar
+                A->>A: session_regenerate_id() dan simpan user_id pada sesi
+                A->>DB: DELETE FROM login_attempts (percobaan gagal)
+                A->>DB: UPDATE users SET last_login_at
+                A->>L: ActivityLog::record(login)
+                L->>DB: INSERT INTO activity_logs
+                A-->>C: ok = true
+                C-->>B: redirect ke dashboard
+                B-->>U: Menampilkan halaman Dashboard
+            end
+        end
+    end

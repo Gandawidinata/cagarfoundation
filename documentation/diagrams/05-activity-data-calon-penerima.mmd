@@ -1,0 +1,48 @@
+%% Activity Diagram - Data Calon Penerima (AlternativeController)
+flowchart TD
+    S(("Mulai")) --> A1["Pengguna memilih menu Data Calon Penerima"]
+    A1 --> D0{"Memiliki izin<br/>alternatives.view?"}
+    D0 -- "Tidak" --> E0["Sistem menampilkan halaman galat 403"]
+    E0 --> F(("Selesai"))
+    D0 -- "Ya" --> A2["Sistem menampilkan daftar calon penerima<br/>dengan pencarian, filter, urutan, dan halaman"]
+    A2 --> D1{"Tindakan yang dipilih"}
+
+    D1 -- "Cari atau filter" --> B1["Pengguna mengisi kata kunci, batch, atau status"]
+    B1 --> A2
+
+    D1 -- "Ekspor CSV" --> X1["Sistem mengunduhkan berkas CSV<br/>sesuai filter aktif"]
+    X1 --> F
+
+    D1 -- "Tambah atau ubah data" --> DM{"Memiliki izin<br/>alternatives.manage?"}
+    DM -- "Tidak" --> E0
+    DM -- "Ya" --> C1["Sistem menampilkan formulir calon penerima"]
+    C1 --> C2["Pengguna mengisi kode, identitas, jenis kebutuhan,<br/>batch donasi, dan tanggal pendataan"]
+    C2 --> D2{"Data valid?<br/>Alternative::validate"}
+    D2 -- "Tidak" --> C3["Sistem menampilkan pesan pada isian yang keliru"]
+    C3 --> C1
+    D2 -- "Ya" --> C4["Sistem menyimpan data dan mencatat log aktivitas"]
+    C4 --> C5["Sistem menampilkan halaman detail calon penerima"]
+    C5 --> F
+
+    D1 -- "Impor CSV" --> I1["Pengguna memilih berkas CSV pada dialog impor"]
+    I1 --> D3{"Berkas, judul kolom,<br/>dan seluruh baris valid?"}
+    D3 -- "Tidak" --> I2["Sistem membatalkan impor dan menampilkan<br/>daftar kesalahan per baris"]
+    I2 --> A2
+    D3 -- "Ya" --> I3["Sistem menyimpan seluruh baris dan skor<br/>dalam satu transaction"]
+    I3 --> A2
+
+    D1 -- "Verifikasi kelayakan" --> V1["Pengguna memilih status kelayakan<br/>dan mengisi keterangan"]
+    V1 --> D4{"Status tidak layak<br/>tanpa keterangan?"}
+    D4 -- "Ya" --> V2["Sistem menolak dan meminta keterangan verifikasi"]
+    V2 --> V1
+    D4 -- "Tidak" --> V3["Sistem menyimpan status kelayakan,<br/>petugas, dan waktu verifikasi"]
+    V3 --> C5
+
+    D1 -- "Arsipkan" --> R1["Sistem menandai data sebagai arsip<br/>sehingga tidak ikut perhitungan"]
+    R1 --> A2
+
+    D1 -- "Hapus permanen" --> D5{"Data sudah<br/>diarsipkan?"}
+    D5 -- "Tidak" --> R2["Sistem menolak dan meminta data diarsipkan dahulu"]
+    R2 --> A2
+    D5 -- "Ya" --> R3["Sistem menghapus data beserta skor penilaiannya"]
+    R3 --> A2

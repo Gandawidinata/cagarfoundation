@@ -1,0 +1,249 @@
+%% Class Diagram - CAGAR FOUNDATION (kelas nyata pada controllers, middleware, services, models, config)
+classDiagram
+    direction LR
+
+    class AuthController {
+        +showLogin() void
+        +login() void
+        +logout() void
+    }
+    class DashboardController {
+        +index() void
+    }
+    class AlternativeController {
+        -CSV_HEADER array
+        +index() void
+        +create() void
+        +store() void
+        +show() void
+        +edit() void
+        +update() void
+        +archive() void
+        +restore() void
+        +destroy() void
+        +verify() void
+        +storeBatch() void
+        +export() void
+        +template() void
+        +import() void
+    }
+    class CriteriaController {
+        +index() void
+        +updateInfo() void
+        +saveWeights() void
+        +updateSubcriteria() void
+    }
+    class AssessmentController {
+        +STEPS array
+        -service SelectionService
+        +index() void
+        +saveScores() void
+        +run() void
+        +quota() void
+        +decide() void
+        +detail() void
+        +export() void
+    }
+    class ReportController {
+        +TYPES array
+        +show() void
+    }
+    class SettingsController {
+        +account() void
+        +changePassword() void
+        +index() void
+        +saveRules() void
+        +userStore() void
+        +userUpdate() void
+        +userReset() void
+        +backupCreate() void
+        +backupDownload() void
+        +backupRestore() void
+    }
+
+    class Auth {
+        <<middleware>>
+        -PERMISSIONS array
+        -user array$
+        +start() void$
+        +user() array$
+        +id() int$
+        +check() bool$
+        +requireLogin() void$
+        +can(permission) bool$
+        +authorize(permission) void$
+        +attempt(username, password) array$
+        +logout() void$
+        -destroy() void$
+    }
+
+    class SAWService {
+        <<service>>
+        +SCORE_MIN int
+        +SCORE_MAX int
+        +EPSILON float
+        +TIE_BREAKERS array
+        +calculate(alternatives, criteria, options) array
+        -validateCriteria(criteria) float
+        -validateScores(alternatives, criteria) void
+        -rank(result, tieBreaker, quota) void
+    }
+    class SelectionService {
+        <<service>>
+        -saw SAWService
+        +settings() array
+        +gather(batch) array
+        +preview(batch) array
+        +run(batch, userId) int
+        +latestRun(batchId) array
+        +runHistory(batchId, limit) array
+        +isStale(batch, run) bool
+        +results(runId) array
+        +statusOf(row) string$
+        +runMatrix(runId) array
+        +runCriteria(runId) array
+        +setQuota(batch, quota) void
+        +decide(run, alternativeId, status, note, userId) void
+        +decisionHistory(batchId, limit) array
+        +decisionCounts(runId) array
+        +saveScores(alternative, scores, userId) array
+        -hashInputs(data) string
+    }
+    class BackupService {
+        <<service>>
+        +dir() string$
+        +create(suffix) string$
+        +all() array$
+        +path(name) string$
+        +restore(name) void$
+        -prune() void$
+    }
+    class Migrator {
+        <<service>>
+        +dir() string$
+        +run(pdo) array$
+        +ensure(pdo) void$
+    }
+
+    class User {
+        <<model>>
+        +find(id) array$
+        +findByUsername(username) array$
+        +all() array$
+        +create(data) int$
+        +update(id, data) void$
+        +setPassword(id, password, mustChange) void$
+        +activeAdminCount() int$
+        +passwordError(password) string$
+    }
+    class Alternative {
+        <<model>>
+        +search(filters, perPage) array$
+        +find(id) array$
+        +findByCode(code) array$
+        +nextCode() string$
+        +validate(data, ignoreId) array$
+        +create(data) int$
+        +update(id, data) void$
+        +setArchived(id, archived) void$
+        +delete(id) void$
+        +verify(id, status, note, userId) void$
+        +scores(id) array$
+        +counts() array$
+    }
+    class Criterion {
+        <<model>>
+        +activeVersion() array$
+        +all(versionId) array$
+        +find(id) array$
+        +updateInfo(id, description, indicator) void$
+        +subcriteria() array$
+        +updateSubcriteria(criterionId, labels) void$
+        +versions() array$
+        +validateWeights(input) array$
+        +saveWeights(weights, label, note, userId) int$
+    }
+    class Batch {
+        <<model>>
+        +all() array$
+        +find(id) array$
+        +findByCode(code) array$
+        +current() array$
+        +validate(data, ignoreId) array$
+        +create(data) int$
+        +setQuota(id, quota) void$
+    }
+    class Setting {
+        <<model>>
+        +get(key, default) string$
+        +set(key, value) void$
+    }
+    class ActivityLog {
+        <<model>>
+        +record(action, entity, entityId, description, userId) void$
+        +recent(limit, operationalOnly) array$
+        +forEntity(entity, entityId, limit) array$
+    }
+    class Database {
+        <<config>>
+        -pdo PDO$
+        +path() string$
+        +connection() PDO$
+        +disconnect() void$
+    }
+
+    AuthController ..> Auth : attempt, logout
+    DashboardController ..> Auth : requireLogin
+    DashboardController ..> SelectionService
+    DashboardController ..> Batch
+    DashboardController ..> Alternative
+    DashboardController ..> Criterion
+    DashboardController ..> ActivityLog
+    AlternativeController ..> Auth : authorize
+    AlternativeController ..> Alternative
+    AlternativeController ..> Batch
+    AlternativeController ..> Criterion
+    AlternativeController ..> ActivityLog
+    CriteriaController ..> Auth : authorize
+    CriteriaController ..> Criterion
+    CriteriaController ..> ActivityLog
+    AssessmentController *-- SelectionService : service
+    AssessmentController ..> Auth : authorize
+    AssessmentController ..> Batch
+    AssessmentController ..> Alternative
+    AssessmentController ..> Criterion
+    AssessmentController ..> SAWService : TIE_BREAKERS
+    AssessmentController ..> ActivityLog
+    ReportController ..> Auth : authorize
+    ReportController ..> SelectionService
+    ReportController ..> Batch
+    ReportController ..> Alternative
+    ReportController ..> Criterion
+    ReportController ..> Setting
+    SettingsController ..> Auth : authorize
+    SettingsController ..> User
+    SettingsController ..> BackupService
+    SettingsController ..> SelectionService : settings
+    SettingsController ..> Setting
+    SettingsController ..> ActivityLog
+
+    SelectionService *-- SAWService : saw
+    SelectionService ..> Criterion
+    SelectionService ..> Batch
+    SelectionService ..> Setting
+    SelectionService ..> ActivityLog
+    SelectionService ..> Database
+    Auth ..> User
+    Auth ..> Setting
+    Auth ..> ActivityLog
+    Auth ..> Database
+    BackupService ..> Database
+    Migrator ..> Database
+    Alternative ..> Batch : validate
+    Alternative ..> Database
+    Criterion ..> Database
+    Batch ..> Database
+    User ..> Database
+    Setting ..> Database
+    ActivityLog ..> Auth : id
+    ActivityLog ..> Database

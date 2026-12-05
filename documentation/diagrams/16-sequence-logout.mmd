@@ -1,0 +1,36 @@
+%% Sequence Diagram - Logout
+sequenceDiagram
+    autonumber
+    actor U as Pengguna
+    participant B as Browser
+    participant R as index.php (router)
+    participant C as AuthController
+    participant A as Auth
+    participant L as ActivityLog
+    participant DB as SQLite
+
+    U->>B: Menekan tombol profil pada topbar
+    B-->>U: Menampilkan dropdown profil
+    U->>B: Memilih Keluar
+    B->>R: POST index.php?r=logout
+    R->>A: Auth::start()
+    R->>R: verify_csrf()
+    alt Token CSRF tidak valid
+        R-->>B: abort(419) Sesi formulir berakhir
+    else Token CSRF valid
+        R->>C: logout()
+        C->>A: Auth::logout()
+        A->>A: Auth::check()
+        opt Sesi masih aktif
+            A->>L: ActivityLog::record(logout)
+            L->>DB: INSERT INTO activity_logs
+        end
+        A->>A: destroy() mengosongkan sesi, menghapus cookie, session_destroy()
+        A-->>C: selesai
+        C->>C: session_start() dan flash(success)
+        C-->>B: redirect ke login
+        B->>R: GET index.php?r=login
+        R->>C: showLogin()
+        C-->>B: view auth/login
+        B-->>U: Menampilkan halaman Masuk dengan pesan Anda telah keluar dari sistem
+    end

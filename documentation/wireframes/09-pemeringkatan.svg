@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-label="Wireframe Penilaian dan Seleksi SAW">
+  <title>Wireframe Penilaian dan Seleksi SAW</title>
+  <rect width="1440" height="900" fill="#fff"/>
+  <rect x="0" y="0" width="248" height="900" rx="0" fill="#eee" stroke="#222" stroke-width="1.5"/>
+  <rect x="16" y="14" width="38" height="38" rx="0" fill="#eee" stroke="#222" stroke-width="1.5"/>
+  <line x1="16" y1="14" x2="54" y2="52" stroke="#222" stroke-width="1"/>
+  <line x1="54" y1="14" x2="16" y2="52" stroke="#222" stroke-width="1"/>
+  <text x="66" y="32" font-family="Arial, sans-serif" font-size="14" fill="#222" text-anchor="start" font-weight="bold">CAGAR</text>
+  <text x="66" y="48" font-family="Arial, sans-serif" font-size="10" fill="#222" text-anchor="start">FOUNDATION</text>
+  <line x1="0" y1="64" x2="248" y2="64" stroke="#222" stroke-width="1.5"/>
+  <text x="24" y="100" font-family="Arial, sans-serif" font-size="10" fill="#222" text-anchor="start">MENU</text>
+  <rect x="24" y="125" width="18" height="18" rx="3" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="54" y="139" font-family="Arial, sans-serif" font-size="13" fill="#222" text-anchor="start">Dashboard</text>
+  <rect x="24" y="169" width="18" height="18" rx="3" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="54" y="183" font-family="Arial, sans-serif" font-size="13" fill="#222" text-anchor="start">Data Calon Penerima</text>
+  <rect x="24" y="213" width="18" height="18" rx="3" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="54" y="227" font-family="Arial, sans-serif" font-size="13" fill="#222" text-anchor="start">Kriteria dan Bobot</text>
+  <rect x="12" y="246" width="224" height="40" rx="6" fill="#ccc" stroke="#222" stroke-width="1.5"/>
+  <rect x="0" y="254" width="4" height="24" rx="0" fill="#222" stroke="#222" stroke-width="1.5"/>
+  <rect x="24" y="257" width="18" height="18" rx="3" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="54" y="271" font-family="Arial, sans-serif" font-size="13" fill="#222" text-anchor="start" font-weight="bold">Penilaian dan Seleksi SAW</text>
+  <rect x="24" y="301" width="18" height="18" rx="3" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="54" y="315" font-family="Arial, sans-serif" font-size="13" fill="#222" text-anchor="start">Laporan</text>
+  <line x1="0" y1="836" x2="248" y2="836" stroke="#222" stroke-width="1.5"/>
+  <rect x="16" y="852" width="180" height="8" rx="3" fill="#ccc"/>
+  <rect x="16" y="868" width="150" height="8" rx="3" fill="#ccc"/>
+  <rect x="248" y="0" width="1192" height="64" rx="0" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="280" y="26" font-family="Arial, sans-serif" font-size="11" fill="#222" text-anchor="start">Penilaian dan Seleksi SAW</text>
+  <text x="280" y="46" font-family="Arial, sans-serif" font-size="17" fill="#222" text-anchor="start" font-weight="bold">Penilaian dan Seleksi SAW</text>
+  <text x="1196" y="38" font-family="Arial, sans-serif" font-size="12" fill="#222" text-anchor="end">Tanggal</text>
+  <circle cx="1246" cy="32" r="17" fill="#eee" stroke="#222" stroke-width="1.5"/>
+  <rect x="1274" y="22" width="110" height="9" rx="3" fill="#ccc"/>
+  <rect x="1274" y="38" width="80" height="8" rx="3" fill="#ccc"/>
+  <text x="280" y="106" font-family="Arial, sans-serif" font-size="21" fill="#222" text-anchor="start" font-weight="bold">Pemeringkatan</text>
+  <rect x="280" y="120" width="520" height="9" rx="3" fill="#ccc"/>
+  <rect x="280" y="146" width="1128" height="56" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <circle cx="310.0" cy="174" r="13" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="310.0" y="179" font-family="Arial, sans-serif" font-size="12" fill="#222" text-anchor="middle" font-weight="bold">1</text>
+  <text x="332.0" y="168" font-family="Arial, sans-serif" font-size="9" fill="#222" text-anchor="start">TAHAP 1</text>
+  <text x="332.0" y="184" font-family="Arial, sans-serif" font-size="13" fill="#222" text-anchor="start">Penilaian</text>
+  <line x1="468.0" y1="146" x2="468.0" y2="202" stroke="#222" stroke-width="1"/>
+  <circle cx="498.0" cy="174" r="13" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="498.0" y="179" font-family="Arial, sans-serif" font-size="12" fill="#222" text-anchor="middle" font-weight="bold">2</text>
+  <text x="520.0" y="168" font-family="Arial, sans-serif" font-size="9" fill="#222" text-anchor="start">TAHAP 2</text>
+  <text x="520.0" y="184" font-family="Arial, sans-serif" font-size="13" fill="#222" text-anchor="start">Matriks</text>
+  <line x1="656.0" y1="146" x2="656.0" y2="202" stroke="#222" stroke-width="1"/>
+  <circle cx="686.0" cy="174" r="13" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="686.0" y="179" font-family="Arial, sans-serif" font-size="12" fill="#222" text-anchor="middle" font-weight="bold">3</text>
+  <text x="708.0" y="168" font-family="Arial, sans-serif" font-size="9" fill="#222" text-anchor="start">TAHAP 3</text>
+  <text x="708.0" y="184" font-family="Arial, sans-serif" font-size="13" fill="#222" text-anchor="start">Normalisasi</text>
+  <line x1="844.0" y1="146" x2="844.0" y2="202" stroke="#222" stroke-width="1"/>
+  <circle cx="874.0" cy="174" r="13" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="874.0" y="179" font-family="Arial, sans-serif" font-size="12" fill="#222" text-anchor="middle" font-weight="bold">4</text>
+  <text x="896.0" y="168" font-family="Arial, sans-serif" font-size="9" fill="#222" text-anchor="start">TAHAP 4</text>
+  <text x="896.0" y="184" font-family="Arial, sans-serif" font-size="13" fill="#222" text-anchor="start">Preferensi</text>
+  <line x1="1032.0" y1="146" x2="1032.0" y2="202" stroke="#222" stroke-width="1"/>
+  <circle cx="1062.0" cy="174" r="13" fill="#ccc" stroke="#222" stroke-width="1.5"/>
+  <text x="1062.0" y="179" font-family="Arial, sans-serif" font-size="12" fill="#222" text-anchor="middle" font-weight="bold">5</text>
+  <text x="1084.0" y="168" font-family="Arial, sans-serif" font-size="9" fill="#222" text-anchor="start">TAHAP 5</text>
+  <text x="1084.0" y="184" font-family="Arial, sans-serif" font-size="13" fill="#222" text-anchor="start" font-weight="bold">Peringkat</text>
+  <rect x="1032.0" y="198" width="188.0" height="4" rx="0" fill="#222" stroke="#222" stroke-width="1.5"/>
+  <line x1="1220.0" y1="146" x2="1220.0" y2="202" stroke="#222" stroke-width="1"/>
+  <circle cx="1250.0" cy="174" r="13" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="1250.0" y="179" font-family="Arial, sans-serif" font-size="12" fill="#222" text-anchor="middle" font-weight="bold">6</text>
+  <text x="1272.0" y="168" font-family="Arial, sans-serif" font-size="9" fill="#222" text-anchor="start">TAHAP 6</text>
+  <text x="1272.0" y="184" font-family="Arial, sans-serif" font-size="13" fill="#222" text-anchor="start">Keputusan</text>
+  <text x="1010" y="106" font-family="Arial, sans-serif" font-size="12" fill="#222" text-anchor="end">Batch donasi</text>
+  <rect x="1020" y="84" width="388" height="36" rx="6" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <rect x="280" y="222" width="1128" height="76" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="304" y="254" font-family="Arial, sans-serif" font-size="14" fill="#222" text-anchor="start" font-weight="bold">Perhitungan terakhir: tanggal dan waktu</text>
+  <rect x="304" y="268" width="480" height="9" rx="3" fill="#ccc"/>
+  <rect x="1034" y="241" width="120" height="38" rx="6" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="1094.0" y="265" font-family="Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">Ekspor CSV</text>
+  <rect x="1162" y="241" width="230" height="38" rx="6" fill="#ccc" stroke="#222" stroke-width="1.5"/>
+  <text x="1277.0" y="265" font-family="Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">Jalankan ulang perhitungan</text>
+  <rect x="280" y="318" width="1128" height="60" rx="0" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <rect x="304" y="330" width="260" height="36" rx="6" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="320" y="353" font-family="Arial, sans-serif" font-size="12" fill="#222" text-anchor="start">Cari…</text>
+  <rect x="580" y="344" width="360" height="9" rx="3" fill="#ccc"/>
+  <rect x="280" y="378" width="1128" height="42" rx="0" fill="#eee" stroke="#222" stroke-width="1.5"/>
+  <text x="292" y="404.0" font-family="Arial, sans-serif" font-size="11" fill="#222" text-anchor="start" font-weight="bold">PERINGKAT</text>
+  <text x="397.42056074766356" y="404.0" font-family="Arial, sans-serif" font-size="11" fill="#222" text-anchor="start" font-weight="bold">KODE</text>
+  <text x="502.8411214953271" y="404.0" font-family="Arial, sans-serif" font-size="11" fill="#222" text-anchor="start" font-weight="bold">IDENTITAS ALTERNATIF</text>
+  <text x="734.766355140187" y="404.0" font-family="Arial, sans-serif" font-size="11" fill="#222" text-anchor="start" font-weight="bold">NILAI PREFERENSI</text>
+  <text x="892.8971962616823" y="404.0" font-family="Arial, sans-serif" font-size="11" fill="#222" text-anchor="start" font-weight="bold">STATUS KELAYAKAN</text>
+  <text x="1061.570093457944" y="404.0" font-family="Arial, sans-serif" font-size="11" fill="#222" text-anchor="start" font-weight="bold">STATUS REKOMENDASI</text>
+  <text x="1251.3271028037384" y="404.0" font-family="Arial, sans-serif" font-size="11" fill="#222" text-anchor="start" font-weight="bold">DETAIL</text>
+  <line x1="280" y1="462" x2="1408" y2="462" stroke="#222" stroke-width="1"/>
+  <rect x="292" y="436.0" width="47.4392523364486" height="10" rx="3" fill="#ccc"/>
+  <rect x="397.42056074766356" y="436.0" width="57.981308411214954" height="10" rx="3" fill="#ccc"/>
+  <rect x="502.8411214953271" y="436.0" width="150.75140186915888" height="10" rx="3" fill="#ccc"/>
+  <rect x="734.766355140187" y="436.0" width="71.15887850467288" height="10" rx="3" fill="#ccc"/>
+  <rect x="892.8971962616823" y="436.0" width="92.77009345794393" height="10" rx="3" fill="#ccc"/>
+  <rect x="1061.570093457944" y="436.0" width="123.34205607476636" height="10" rx="3" fill="#ccc"/>
+  <rect x="1251.3271028037384" y="436.0" width="75.90280373831776" height="10" rx="3" fill="#ccc"/>
+  <line x1="280" y1="504" x2="1408" y2="504" stroke="#222" stroke-width="1"/>
+  <rect x="292" y="478.0" width="57.981308411214954" height="10" rx="3" fill="#ccc"/>
+  <rect x="397.42056074766356" y="478.0" width="68.5233644859813" height="10" rx="3" fill="#ccc"/>
+  <rect x="502.8411214953271" y="478.0" width="104.36635514018693" height="10" rx="3" fill="#ccc"/>
+  <rect x="734.766355140187" y="478.0" width="86.97196261682242" height="10" rx="3" fill="#ccc"/>
+  <rect x="892.8971962616823" y="478.0" width="109.6373831775701" height="10" rx="3" fill="#ccc"/>
+  <rect x="1061.570093457944" y="478.0" width="85.39065420560748" height="10" rx="3" fill="#ccc"/>
+  <rect x="1251.3271028037384" y="478.0" width="92.77009345794393" height="10" rx="3" fill="#ccc"/>
+  <line x1="280" y1="546" x2="1408" y2="546" stroke="#222" stroke-width="1"/>
+  <rect x="292" y="520.0" width="68.5233644859813" height="10" rx="3" fill="#ccc"/>
+  <rect x="397.42056074766356" y="520.0" width="47.4392523364486" height="10" rx="3" fill="#ccc"/>
+  <rect x="502.8411214953271" y="520.0" width="127.5588785046729" height="10" rx="3" fill="#ccc"/>
+  <rect x="734.766355140187" y="520.0" width="102.78504672897195" height="10" rx="3" fill="#ccc"/>
+  <rect x="892.8971962616823" y="520.0" width="75.90280373831776" height="10" rx="3" fill="#ccc"/>
+  <rect x="1061.570093457944" y="520.0" width="104.36635514018693" height="10" rx="3" fill="#ccc"/>
+  <rect x="1251.3271028037384" y="520.0" width="109.6373831775701" height="10" rx="3" fill="#ccc"/>
+  <line x1="280" y1="588" x2="1408" y2="588" stroke="#222" stroke-width="1"/>
+  <rect x="292" y="562.0" width="47.4392523364486" height="10" rx="3" fill="#ccc"/>
+  <rect x="397.42056074766356" y="562.0" width="57.981308411214954" height="10" rx="3" fill="#ccc"/>
+  <rect x="502.8411214953271" y="562.0" width="150.75140186915888" height="10" rx="3" fill="#ccc"/>
+  <rect x="734.766355140187" y="562.0" width="71.15887850467288" height="10" rx="3" fill="#ccc"/>
+  <rect x="892.8971962616823" y="562.0" width="92.77009345794393" height="10" rx="3" fill="#ccc"/>
+  <rect x="1061.570093457944" y="562.0" width="123.34205607476636" height="10" rx="3" fill="#ccc"/>
+  <rect x="1251.3271028037384" y="562.0" width="75.90280373831776" height="10" rx="3" fill="#ccc"/>
+  <line x1="280" y1="630" x2="1408" y2="630" stroke="#222" stroke-width="1"/>
+  <rect x="292" y="604.0" width="57.981308411214954" height="10" rx="3" fill="#ccc"/>
+  <rect x="397.42056074766356" y="604.0" width="68.5233644859813" height="10" rx="3" fill="#ccc"/>
+  <rect x="502.8411214953271" y="604.0" width="104.36635514018693" height="10" rx="3" fill="#ccc"/>
+  <rect x="734.766355140187" y="604.0" width="86.97196261682242" height="10" rx="3" fill="#ccc"/>
+  <rect x="892.8971962616823" y="604.0" width="109.6373831775701" height="10" rx="3" fill="#ccc"/>
+  <rect x="1061.570093457944" y="604.0" width="85.39065420560748" height="10" rx="3" fill="#ccc"/>
+  <rect x="1251.3271028037384" y="604.0" width="92.77009345794393" height="10" rx="3" fill="#ccc"/>
+  <line x1="280" y1="672" x2="1408" y2="672" stroke="#222" stroke-width="1"/>
+  <rect x="292" y="646.0" width="68.5233644859813" height="10" rx="3" fill="#ccc"/>
+  <rect x="397.42056074766356" y="646.0" width="47.4392523364486" height="10" rx="3" fill="#ccc"/>
+  <rect x="502.8411214953271" y="646.0" width="127.5588785046729" height="10" rx="3" fill="#ccc"/>
+  <rect x="734.766355140187" y="646.0" width="102.78504672897195" height="10" rx="3" fill="#ccc"/>
+  <rect x="892.8971962616823" y="646.0" width="75.90280373831776" height="10" rx="3" fill="#ccc"/>
+  <rect x="1061.570093457944" y="646.0" width="104.36635514018693" height="10" rx="3" fill="#ccc"/>
+  <rect x="1251.3271028037384" y="646.0" width="109.6373831775701" height="10" rx="3" fill="#ccc"/>
+  <line x1="280" y1="714" x2="1408" y2="714" stroke="#222" stroke-width="1"/>
+  <rect x="292" y="688.0" width="47.4392523364486" height="10" rx="3" fill="#ccc"/>
+  <rect x="397.42056074766356" y="688.0" width="57.981308411214954" height="10" rx="3" fill="#ccc"/>
+  <rect x="502.8411214953271" y="688.0" width="150.75140186915888" height="10" rx="3" fill="#ccc"/>
+  <rect x="734.766355140187" y="688.0" width="71.15887850467288" height="10" rx="3" fill="#ccc"/>
+  <rect x="892.8971962616823" y="688.0" width="92.77009345794393" height="10" rx="3" fill="#ccc"/>
+  <rect x="1061.570093457944" y="688.0" width="123.34205607476636" height="10" rx="3" fill="#ccc"/>
+  <rect x="1251.3271028037384" y="688.0" width="75.90280373831776" height="10" rx="3" fill="#ccc"/>
+  <line x1="280" y1="756" x2="1408" y2="756" stroke="#222" stroke-width="1"/>
+  <rect x="292" y="730.0" width="57.981308411214954" height="10" rx="3" fill="#ccc"/>
+  <rect x="397.42056074766356" y="730.0" width="68.5233644859813" height="10" rx="3" fill="#ccc"/>
+  <rect x="502.8411214953271" y="730.0" width="104.36635514018693" height="10" rx="3" fill="#ccc"/>
+  <rect x="734.766355140187" y="730.0" width="86.97196261682242" height="10" rx="3" fill="#ccc"/>
+  <rect x="892.8971962616823" y="730.0" width="109.6373831775701" height="10" rx="3" fill="#ccc"/>
+  <rect x="1061.570093457944" y="730.0" width="85.39065420560748" height="10" rx="3" fill="#ccc"/>
+  <rect x="1251.3271028037384" y="730.0" width="92.77009345794393" height="10" rx="3" fill="#ccc"/>
+  <line x1="280" y1="798" x2="1408" y2="798" stroke="#222" stroke-width="1"/>
+  <rect x="292" y="772.0" width="68.5233644859813" height="10" rx="3" fill="#ccc"/>
+  <rect x="397.42056074766356" y="772.0" width="47.4392523364486" height="10" rx="3" fill="#ccc"/>
+  <rect x="502.8411214953271" y="772.0" width="127.5588785046729" height="10" rx="3" fill="#ccc"/>
+  <rect x="734.766355140187" y="772.0" width="102.78504672897195" height="10" rx="3" fill="#ccc"/>
+  <rect x="892.8971962616823" y="772.0" width="75.90280373831776" height="10" rx="3" fill="#ccc"/>
+  <rect x="1061.570093457944" y="772.0" width="104.36635514018693" height="10" rx="3" fill="#ccc"/>
+  <rect x="1251.3271028037384" y="772.0" width="109.6373831775701" height="10" rx="3" fill="#ccc"/>
+  <rect x="280" y="378" width="1128" height="420" rx="0" fill="none" stroke="#222" stroke-width="1.5"/>
+  <rect x="280" y="798" width="1128" height="48" rx="0" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <rect x="304" y="818" width="220" height="9" rx="3" fill="#ccc"/>
+  <rect x="1232" y="807" width="30" height="30" rx="4" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <rect x="1266" y="807" width="30" height="30" rx="4" fill="#ccc" stroke="#222" stroke-width="1.5"/>
+  <rect x="1300" y="807" width="30" height="30" rx="4" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <rect x="1334" y="807" width="30" height="30" rx="4" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <rect x="1368" y="807" width="30" height="30" rx="4" fill="#fff" stroke="#222" stroke-width="1.5"/>
+</svg>

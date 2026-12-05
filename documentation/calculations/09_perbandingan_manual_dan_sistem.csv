@@ -1,0 +1,28 @@
+﻿sumber,butir,nilai_dokumen,nilai_sistem,hasil
+"Tabel 3.6","CP001 C1 normalisasi",0.4000,0.4000,sama
+"Tabel 3.6","CP001 C1 kontribusi",0.0800,0.0800,sama
+"Tabel 3.6","CP001 C2 normalisasi",0.4000,0.4000,sama
+"Tabel 3.6","CP001 C2 kontribusi",0.0400,0.0400,sama
+"Tabel 3.6","CP001 C3 normalisasi",0.6000,0.6000,sama
+"Tabel 3.6","CP001 C3 kontribusi",0.0600,0.0600,sama
+"Tabel 3.6","CP001 C4 normalisasi",0.6000,0.6000,sama
+"Tabel 3.6","CP001 C4 kontribusi",0.1200,0.1200,sama
+"Tabel 3.6","CP001 C5 normalisasi",1.0000,1.0000,sama
+"Tabel 3.6","CP001 C5 kontribusi",0.1500,0.1500,sama
+"Tabel 3.6","CP001 C6 normalisasi",0.2000,0.2000,sama
+"Tabel 3.6","CP001 C6 kontribusi",0.0200,0.0200,sama
+"Tabel 3.6","CP001 C7 normalisasi",1.0000,1.0000,sama
+"Tabel 3.6","CP001 C7 kontribusi",0.0800,0.0800,sama
+"Tabel 3.6","CP001 C8 normalisasi",0.6000,0.6000,sama
+"Tabel 3.6","CP001 C8 kontribusi",0.0420,0.0420,sama
+"Tabel 3.6","CP001 nilai preferensi",0.592000,0.592000,sama
+"Tabel 3.7","CP017 nilai preferensi (peringkat dokumen 1)",0.920000,"0.920000 (peringkat sistem 1)",sama
+"Tabel 3.7","CP004 nilai preferensi (peringkat dokumen 2)",0.910000,"0.910000 (peringkat sistem 2)",sama
+"Tabel 3.7","CP007 nilai preferensi (peringkat dokumen 3)",0.906000,"0.906000 (peringkat sistem 3)",sama
+"Tabel 3.7","CP029 nilai preferensi (peringkat dokumen 4)",0.900000,"0.900000 (peringkat sistem 4)",sama
+"Tabel 3.7","CP096 nilai preferensi (peringkat dokumen 5)",0.866000,"0.866000 (peringkat sistem 5)",sama
+"Tabel 3.7","CP042 nilai preferensi (peringkat dokumen 6)",0.862000,"0.862000 (peringkat sistem 6)",sama
+"Tabel 3.7","CP045 nilai preferensi (peringkat dokumen 7)",0.860000,"0.860000 (peringkat sistem 7)",sama
+"Tabel 3.7","CP063 nilai preferensi (peringkat dokumen 8)",0.860000,"0.860000 (peringkat sistem 7)","sama; dokumen menomori urut 8, sistem memberi peringkat seri 7 karena nilainya sama dengan CP045"
+"Tabel 3.7","CP036 nilai preferensi (peringkat dokumen 9)",0.856000,"0.856000 (peringkat sistem 9)",sama
+"Tabel 3.7","CP100 nilai preferensi (peringkat dokumen 10)",0.850000,"0.850000 (peringkat sistem 10)",sama

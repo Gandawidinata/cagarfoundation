@@ -1,0 +1,29 @@
+%% Activity Diagram - Login (AuthController::showLogin, AuthController::login, Auth::attempt)
+flowchart TD
+    S(("Mulai")) --> A1["Pengguna membuka alamat sistem"]
+    A1 --> D0{"Sudah login?<br/>Auth::check"}
+    D0 -- "Ya" --> A9["Sistem mengarahkan ke halaman Dashboard"]
+    D0 -- "Tidak" --> A2["Sistem menampilkan halaman Masuk"]
+    A2 --> A3["Pengguna mengisi nama pengguna dan kata sandi"]
+    A3 --> A4["Pengguna menekan tombol Masuk"]
+    A4 --> D1{"Token CSRF<br/>valid?"}
+    D1 -- "Tidak" --> E1["Sistem menampilkan halaman galat 419<br/>Sesi formulir berakhir"]
+    E1 --> F(("Selesai"))
+    D1 -- "Ya" --> D2{"Isian lengkap dan<br/>format nama pengguna<br/>sesuai?"}
+    D2 -- "Tidak" --> E2["Sistem menampilkan pesan kesalahan isian"]
+    E2 --> A2
+    D2 -- "Ya" --> D3{"Percobaan gagal mencapai<br/>5 kali dalam 10 menit?"}
+    D3 -- "Ya" --> E3["Sistem menampilkan pesan<br/>Terlalu banyak percobaan masuk"]
+    E3 --> A2
+    D3 -- "Tidak" --> A5["Sistem mencari akun dan memeriksa kata sandi<br/>dengan password_verify"]
+    A5 --> A6["Sistem mencatat percobaan pada login_attempts"]
+    A6 --> D4{"Kata sandi cocok<br/>dan akun aktif?"}
+    D4 -- "Tidak" --> E4["Sistem mencatat login_gagal pada log aktivitas<br/>dan menampilkan pesan nama pengguna<br/>atau kata sandi tidak sesuai"]
+    E4 --> A2
+    D4 -- "Ya" --> A7["Sistem memperbarui ID sesi, menyimpan user_id,<br/>menghapus catatan percobaan gagal,<br/>dan memperbarui last_login_at"]
+    A7 --> A8["Sistem mencatat login pada log aktivitas"]
+    A8 --> A9
+    A9 --> D5{"Masih memakai<br/>kata sandi awal?"}
+    D5 -- "Ya" --> A10["Sistem menampilkan peringatan<br/>untuk mengganti kata sandi"]
+    D5 -- "Tidak" --> F
+    A10 --> F

@@ -1,0 +1,103 @@
+/* CAGAR FOUNDATION — design tokens
+   Sumber nilai: documentation/design-system/design-system.md */
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Warna merek */
+  --navy-900: #0E2030;
+  --navy-800: #142B3D;   /* Primary Navy */
+  --navy-700: #1D3A50;
+  --navy-600: #34586D;   /* Secondary Navy */
+  --navy-100: #E3EAEE;
+  --navy-50:  #F0F4F6;
+  --gold-700: #8A6D32;   /* teks emas di atas putih (kontras 4,6:1) */
+  --gold-500: #C2A164;   /* Champagne Gold */
+  --gold-200: #E9DCC0;
+  --gold-50:  #F8F3E8;
+
+  /* Permukaan & teks */
+  --bg: #F4F5F7;
+  --surface: #FFFFFF;
+  --surface-sunken: #F8F9FA;
+  --text: #243A4B;
+  --text-muted: #647480;
+  --text-on-dark: #F2F5F7;
+  --text-on-dark-muted: #A9BAC5;
+  --border: #E0E5E8;
+  --border-strong: #C9D2D8;
+
+  /* Status */
+  --success: #287A54;
+  --success-bg: #E8F3ED;
+  --warning: #B7791F;
+  --warning-text: #8F5E14;
+  --warning-bg: #FBF3E3;
+  --danger: #B84040;
+  --danger-bg: #F9EBEB;
+
+  /* Tipografi */
+  --font-heading: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --text-xs: 0.75rem;     /* 12 */
+  --text-sm: 0.8125rem;   /* 13 */
+  --text-base: 0.875rem;  /* 14 */
+  --text-md: 1rem;        /* 16 */
+  --text-lg: 1.125rem;    /* 18 */
+  --text-xl: 1.375rem;    /* 22 */
+  --text-2xl: 1.75rem;    /* 28 */
+
+  /* Spasi (basis 4 px) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+
+  /* Bentuk */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+
+  /* Elevasi halus */
+  --shadow-xs: 0 1px 2px rgba(20, 43, 61, 0.05);
+  --shadow-sm: 0 1px 2px rgba(20, 43, 61, 0.04), 0 2px 6px rgba(20, 43, 61, 0.05);
+  --shadow-md: 0 4px 12px rgba(20, 43, 61, 0.08), 0 1px 3px rgba(20, 43, 61, 0.06);
+  --shadow-lg: 0 16px 40px rgba(14, 32, 48, 0.18), 0 2px 8px rgba(14, 32, 48, 0.08);
+  /* Kedalaman "clay" yang sangat halus untuk tombol utama dan ubin statistik */
+  --clay-inset: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+
+  /* Gerak */
+  --t-fast: 150ms;
+  --t-base: 200ms;
+  --t-slow: 250ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Tata letak */
+  --sidebar-w: 248px;
+  --topbar-h: 64px;
+  --focus-ring: 0 0 0 3px rgba(194, 161, 100, 0.55);
+}
+
+/* Reduced motion: umpan balik kecil (warna, ripple, tekan) tetap ada;
+   gerak besar seperti getar, geser, dan animasi masuk dimatikan. */
+@media (prefers-reduced-motion: reduce) {
+  .login.is-shaking, .step-panel, .weight-bar__fill, .toast { animation: none !important; }
+  .modal__dialog, .menu, .sidebar, .nav-indicator { transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto !important; }
+}

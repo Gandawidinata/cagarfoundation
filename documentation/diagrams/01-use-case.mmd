@@ -1,0 +1,89 @@
+%% Diagram Use Case - CAGAR FOUNDATION
+%% Garis aktor ke use case mengikuti peta izin pada middleware/Auth.php (Auth::PERMISSIONS)
+flowchart LR
+    ADM(["Administrator"])
+    PEN(["Petugas Penilai"])
+    PGR(["Pengurus"])
+
+    subgraph SYS["Sistem Pendukung Keputusan Pemilihan Penerima Donasi - CAGAR FOUNDATION"]
+        direction TB
+        UC01(["Login"])
+        UC02(["Logout"])
+        UC03(["Melihat dashboard"])
+        UC04(["Mengganti kata sandi akun"])
+        UC05(["Melihat data calon penerima"])
+        UC06(["Mengekspor data calon penerima ke CSV"])
+        UC07(["Mengelola data calon penerima"])
+        UC08(["Mengimpor data calon penerima dari CSV"])
+        UC09(["Menambah batch donasi"])
+        UC10(["Memverifikasi kelayakan"])
+        UC11(["Melihat kriteria dan bobot"])
+        UC12(["Mengelola kriteria dan bobot"])
+        UC13(["Melihat tahapan penilaian dan seleksi SAW"])
+        UC14(["Menginput penilaian alternatif"])
+        UC15(["Menjalankan perhitungan SAW"])
+        UC16(["Mengatur kuota bantuan"])
+        UC17(["Menyetujui atau menolak keputusan penerima"])
+        UC18(["Melihat dan mencetak laporan"])
+        UC19(["Mengelola pengguna"])
+        UC20(["Mengatur aturan seleksi"])
+        UC21(["Mengelola backup dan restore basis data"])
+    end
+
+    ADM --- UC01
+    ADM --- UC02
+    ADM --- UC03
+    ADM --- UC04
+    ADM --- UC05
+    ADM --- UC06
+    ADM --- UC07
+    ADM --- UC08
+    ADM --- UC09
+    ADM --- UC10
+    ADM --- UC11
+    ADM --- UC12
+    ADM --- UC13
+    ADM --- UC18
+    ADM --- UC19
+    ADM --- UC20
+    ADM --- UC21
+
+    PEN --- UC01
+    PEN --- UC02
+    PEN --- UC03
+    PEN --- UC04
+    PEN --- UC05
+    PEN --- UC06
+    PEN --- UC07
+    PEN --- UC08
+    PEN --- UC09
+    PEN --- UC10
+    PEN --- UC11
+    PEN --- UC13
+    PEN --- UC14
+    PEN --- UC15
+    PEN --- UC18
+
+    UC01 --- PGR
+    UC02 --- PGR
+    UC03 --- PGR
+    UC04 --- PGR
+    UC05 --- PGR
+    UC06 --- PGR
+    UC11 --- PGR
+    UC13 --- PGR
+    UC16 --- PGR
+    UC17 --- PGR
+    UC18 --- PGR
+
+    UC07 -. "include" .-> UC05
+    UC08 -. "extend" .-> UC07
+    UC14 -. "include" .-> UC13
+    UC15 -. "include" .-> UC13
+    UC17 -. "include" .-> UC13
+    UC16 -. "include" .-> UC13
+
+    classDef actor fill:#eeeeee,stroke:#222222,stroke-width:2px,color:#111111
+    classDef usecase fill:#ffffff,stroke:#222222,color:#111111
+    class ADM,PEN,PGR actor
+    class UC01,UC02,UC03,UC04,UC05,UC06,UC07,UC08,UC09,UC10,UC11,UC12,UC13,UC14,UC15,UC16,UC17,UC18,UC19,UC20,UC21 usecase

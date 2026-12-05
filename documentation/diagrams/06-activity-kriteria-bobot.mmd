@@ -1,0 +1,36 @@
+%% Activity Diagram - Kriteria dan Bobot (CriteriaController)
+flowchart TD
+    S(("Mulai")) --> A1["Pengguna memilih menu Kriteria dan Bobot"]
+    A1 --> D0{"Memiliki izin<br/>criteria.view?"}
+    D0 -- "Tidak" --> E0["Sistem menampilkan halaman galat 403"]
+    E0 --> F(("Selesai"))
+    D0 -- "Ya" --> A2["Sistem menampilkan daftar delapan kriteria,<br/>atribut, bobot versi aktif, dan rumus SAW"]
+    A2 --> D1{"Tab yang dibuka"}
+    D1 -- "Subkriteria dan skala" --> T2["Sistem menampilkan rubrik skor 1 sampai 5<br/>tiap kriteria"]
+    D1 -- "Riwayat perubahan" --> T3["Sistem menampilkan riwayat versi bobot"]
+    T3 --> F
+    D1 -- "Kriteria dan bobot" --> D2{"Pengguna adalah<br/>Administrator?<br/>criteria.manage"}
+    D2 -- "Tidak" --> A3["Sistem hanya menampilkan data<br/>tanpa formulir perubahan"]
+    A3 --> F
+    D2 -- "Ya" --> A4["Administrator mengisi bobot baru,<br/>nama versi, dan alasan perubahan"]
+    A4 --> A5["Administrator menekan tombol simpan bobot"]
+    A5 --> D3{"Setiap bobot berupa angka,<br/>lebih dari 0, paling banyak<br/>4 desimal?"}
+    D3 -- "Tidak" --> E1["Sistem menampilkan pesan Bobot tidak disimpan"]
+    E1 --> A4
+    D3 -- "Ya" --> D4{"Total bobot<br/>tepat 1,00?"}
+    D4 -- "Tidak" --> E1
+    D4 -- "Ya" --> D5{"Nama versi dan alasan<br/>terisi?"}
+    D5 -- "Tidak" --> E1
+    D5 -- "Ya" --> D6{"Bobot berbeda dari<br/>versi aktif?"}
+    D6 -- "Tidak" --> E2["Sistem menampilkan peringatan<br/>versi baru tidak dibuat"]
+    E2 --> F
+    D6 -- "Ya" --> A6["Sistem menonaktifkan versi lama dan menyimpan<br/>versi bobot baru beserta rinciannya"]
+    A6 --> A7["Sistem mencatat log aktivitas dan menampilkan pesan<br/>agar perhitungan SAW dijalankan ulang"]
+    A7 --> F
+    T2 --> D7{"Administrator mengubah<br/>rubrik skor?"}
+    D7 -- "Tidak" --> F
+    D7 -- "Ya" --> D8{"Keterangan tiap skor<br/>2 sampai 80 karakter?"}
+    D8 -- "Tidak" --> E3["Sistem menampilkan pesan kesalahan rubrik"]
+    E3 --> T2
+    D8 -- "Ya" --> A8["Sistem memperbarui rubrik skor<br/>dan mencatat log aktivitas"]
+    A8 --> F

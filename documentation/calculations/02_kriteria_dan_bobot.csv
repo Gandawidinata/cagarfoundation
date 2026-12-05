@@ -1,0 +1,10 @@
+﻿kode,kriteria,bobot,atribut
+C1,"Keterbatasan ekonomi",0.20,benefit
+C2,"Jumlah tanggungan",0.10,benefit
+C3,"Kondisi hunian",0.10,benefit
+C4,"Urgensi kebutuhan barang",0.20,benefit
+C5,"Kesesuaian jenis barang",0.15,benefit
+C6,"Ketersediaan barang yang dibutuhkan",0.10,benefit
+C7,"Frekuensi bantuan 12 bulan",0.08,cost
+C8,"Keterbatasan akses bantuan lain",0.07,benefit
+,Total,1.00,

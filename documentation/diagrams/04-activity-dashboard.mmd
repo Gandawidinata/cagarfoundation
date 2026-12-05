@@ -1,0 +1,21 @@
+%% Activity Diagram - Dashboard (DashboardController::index)
+flowchart TD
+    S(("Mulai")) --> A1["Pengguna memilih menu Dashboard"]
+    A1 --> D1{"Sudah login?<br/>Auth::requireLogin"}
+    D1 -- "Tidak" --> E1["Sistem mengarahkan ke halaman Masuk"]
+    E1 --> F(("Selesai"))
+    D1 -- "Ya" --> A2["Sistem menentukan batch donasi aktif<br/>Batch::current"]
+    A2 --> A3["Sistem menghitung ringkasan: jumlah calon penerima,<br/>kriteria, alternatif dinilai, keputusan disetujui"]
+    A3 --> D2{"Batch memiliki<br/>perhitungan SAW<br/>tersimpan?"}
+    D2 -- "Tidak" --> A4["Sistem menampilkan keterangan<br/>Belum ada hasil pemeringkatan"]
+    D2 -- "Ya" --> A5["Sistem mengambil hasil pemeringkatan<br/>dan lima prioritas teratas"]
+    A5 --> D3{"Data berubah sejak<br/>perhitungan terakhir?<br/>isStale"}
+    D3 -- "Ya" --> A6["Sistem menampilkan peringatan<br/>dan tombol Buka pemeringkatan"]
+    D3 -- "Tidak" --> A7
+    A6 --> A7["Sistem menampilkan tabel Lima prioritas penerima<br/>dan kartu Perhitungan terakhir"]
+    A4 --> A8
+    A7 --> A8["Sistem menampilkan grafik distribusi bobot,<br/>status kelayakan, dan status seleksi"]
+    A8 --> A9["Sistem menampilkan daftar aktivitas terbaru"]
+    A9 --> D4{"Pengguna mengganti<br/>batch donasi?"}
+    D4 -- "Ya" --> A2
+    D4 -- "Tidak" --> F

@@ -1,0 +1,97 @@
+%% Sequence Diagram - Data Calon Penerima (daftar, tambah data, verifikasi kelayakan, impor CSV)
+sequenceDiagram
+    autonumber
+    actor U as Administrator / Petugas Penilai
+    participant B as Browser
+    participant R as index.php (router)
+    participant C as AlternativeController
+    participant A as Auth
+    participant AL as Alternative
+    participant BT as Batch
+    participant L as ActivityLog
+    participant DB as SQLite
+
+    Note over U,DB: Menampilkan daftar (izin alternatives.view, berlaku juga untuk Pengurus)
+    U->>B: Memilih menu Data Calon Penerima
+    B->>R: GET index.php?r=alternatives
+    R->>C: index()
+    C->>A: Auth::authorize(alternatives.view)
+    C->>AL: Alternative::search(filters, per_page)
+    AL->>DB: SELECT alternatives JOIN donation_batches (filter, urut, halaman)
+    DB-->>AL: baris dan jumlah data
+    AL-->>C: rows dan pager
+    C->>BT: Batch::all()
+    BT->>DB: SELECT * FROM donation_batches
+    DB-->>BT: daftar batch
+    C-->>B: view alternatives/index
+    B-->>U: Menampilkan tabel calon penerima
+
+    Note over U,DB: Menambah data (izin alternatives.manage)
+    U->>B: Menekan Tambah data, mengisi formulir, menekan Simpan data
+    B->>R: POST index.php?r=alternatives/store
+    R->>R: verify_csrf()
+    R->>C: store()
+    C->>A: Auth::authorize(alternatives.manage)
+    C->>AL: Alternative::validate(data)
+    AL->>DB: SELECT alternatives WHERE code = ? (cek kode ganda)
+    DB-->>AL: hasil pemeriksaan
+    AL-->>C: daftar kesalahan
+    alt Data tidak valid
+        C-->>B: keep_old() lalu redirect ke alternatives/create
+        B-->>U: Menampilkan pesan pada isian yang keliru
+    else Data valid
+        C->>AL: Alternative::create(data)
+        AL->>DB: INSERT INTO alternatives
+        DB-->>AL: id baru
+        C->>L: ActivityLog::record(alternatif_tambah)
+        L->>DB: INSERT INTO activity_logs
+        C-->>B: redirect ke alternatives/show
+        B-->>U: Menampilkan detail calon penerima berstatus menunggu verifikasi
+    end
+
+    Note over U,DB: Verifikasi kelayakan (izin alternatives.verify)
+    U->>B: Memilih status kelayakan dan mengisi keterangan
+    B->>R: POST index.php?r=alternatives/verify
+    R->>C: verify()
+    C->>A: Auth::authorize(alternatives.verify)
+    C->>AL: Alternative::find(id)
+    AL->>DB: SELECT * FROM alternatives WHERE id = ?
+    DB-->>AL: data calon penerima
+    alt Status tidak layak tanpa keterangan
+        C-->>B: redirect dengan pesan keterangan wajib diisi
+    else Isian sesuai
+        C->>AL: Alternative::verify(id, status, note, userId)
+        AL->>DB: UPDATE alternatives SET eligibility_status, verified_by, verified_at
+        C->>L: ActivityLog::record(verifikasi)
+        L->>DB: INSERT INTO activity_logs
+        C-->>B: redirect ke alternatives/show
+        B-->>U: Menampilkan status kelayakan terbaru
+    end
+
+    Note over U,DB: Impor CSV (izin alternatives.manage)
+    U->>B: Memilih berkas CSV pada dialog impor, menekan Impor
+    B->>R: POST index.php?r=alternatives/import
+    R->>C: import()
+    C->>A: Auth::authorize(alternatives.manage)
+    C->>C: Periksa ekstensi, ukuran, enkode UTF-8, dan baris judul
+    loop Setiap baris data
+        C->>BT: Batch::findByCode(kode_batch)
+        BT->>DB: SELECT * FROM donation_batches WHERE code = ?
+        C->>AL: Alternative::validate(data)
+    end
+    alt Ada baris yang keliru
+        C-->>B: redirect ke alternatives dengan daftar kesalahan
+        B-->>U: Menampilkan Impor dibatalkan beserta rincian baris
+    else Seluruh baris valid
+        C->>DB: BEGIN TRANSACTION
+        loop Setiap baris data
+            C->>AL: Alternative::create(data)
+            AL->>DB: INSERT INTO alternatives
+            C->>DB: INSERT INTO assessments (bila skor C1-C8 disertakan)
+        end
+        C->>DB: COMMIT
+        C->>L: ActivityLog::record(alternatif_impor)
+        L->>DB: INSERT INTO activity_logs
+        C-->>B: redirect ke alternatives (status menunggu)
+        B-->>U: Menampilkan jumlah data yang diimpor
+    end

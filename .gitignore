@@ -1,0 +1,11 @@
+# Berkas kerja SQLite (WAL) dan salinan pengujian
+database/*.sqlite3-wal
+database/*.sqlite3-shm
+storage/cache/*
+!storage/cache/.gitkeep
+storage/logs/*
+!storage/logs/.gitkeep
+storage/backups/*
+!storage/backups/.gitkeep
+.vscode/
+Thumbs.db

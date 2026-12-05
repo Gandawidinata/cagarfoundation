@@ -1,0 +1,34 @@
+%% Activity Diagram - Laporan (ReportController::show)
+flowchart TD
+    S(("Mulai")) --> A1["Pengguna membuka menu Laporan"]
+    A1 --> A2["Pengguna memilih jenis laporan:<br/>Data Calon Penerima, Kriteria dan Bobot,<br/>Hasil Perhitungan SAW, atau Keputusan Penerima"]
+    A2 --> D0{"Memiliki izin<br/>reports.view?"}
+    D0 -- "Tidak" --> E0["Sistem menampilkan halaman galat 403"]
+    E0 --> F(("Selesai"))
+    D0 -- "Ya" --> D1{"Batch donasi<br/>tersedia?"}
+    D1 -- "Tidak" --> E1["Sistem menampilkan halaman galat 404<br/>Belum ada batch donasi untuk dilaporkan"]
+    E1 --> F
+    D1 -- "Ya" --> A3["Sistem menyiapkan nomor laporan, periode,<br/>tanggal cetak, dan nama penanda tangan bawaan"]
+    A3 --> D2{"Jenis laporan"}
+    D2 -- "Data Calon Penerima" --> B1["Sistem mengambil data calon penerima<br/>pada batch, urut kode"]
+    D2 -- "Kriteria dan Bobot" --> B2["Sistem mengambil kriteria<br/>dan versi bobot aktif"]
+    D2 -- "Hasil SAW atau Keputusan" --> D3{"Ada perhitungan SAW<br/>tersimpan?"}
+    D3 -- "Tidak" --> B3["Sistem menampilkan keterangan belum ada<br/>hasil perhitungan pada lembar laporan"]
+    D3 -- "Ya" --> B4["Sistem mengambil hasil pemeringkatan,<br/>matriks, dan keputusan terkini"]
+    B4 --> D4{"Data berubah sejak<br/>perhitungan terakhir?"}
+    D4 -- "Ya" --> B5["Sistem menampilkan peringatan data berubah"]
+    D4 -- "Tidak" --> A4
+    B5 --> A4
+    B1 --> A4
+    B2 --> A4
+    B3 --> A4
+    A4["Sistem menampilkan pratinjau lembar A4:<br/>kop surat, judul, nomor, tabel, dan tanda tangan"]
+    A4 --> D5{"Pengguna mengubah<br/>pengaturan laporan?"}
+    D5 -- "Ya" --> A5["Pengguna mengisi batch, nomor, periode, tanggal cetak,<br/>penanda tangan, atau pilihan lampiran"]
+    A5 --> A6["Pengguna menekan Terapkan ke pratinjau"]
+    A6 --> A3
+    D5 -- "Tidak" --> D6{"Keluaran yang dipilih"}
+    D6 -- "Cetak Laporan" --> P1["Browser membuka dialog cetak"]
+    D6 -- "Simpan PDF" --> P2["Browser membuka dialog cetak<br/>untuk disimpan sebagai PDF"]
+    P1 --> F
+    P2 --> F

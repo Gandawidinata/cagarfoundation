@@ -1,0 +1,77 @@
+%% Sequence Diagram - Laporan (empat jenis laporan melalui ReportController::show)
+sequenceDiagram
+    autonumber
+    actor U as Pengguna
+    participant B as Browser
+    participant R as index.php (router)
+    participant C as ReportController
+    participant A as Auth
+    participant BT as Batch
+    participant ST as Setting
+    participant AL as Alternative
+    participant CR as Criterion
+    participant S as SelectionService
+    participant DB as SQLite
+
+    U->>B: Memilih salah satu submenu Laporan
+    B->>R: GET index.php?r=reports&type=...
+    R->>C: show()
+    C->>A: Auth::authorize(reports.view)
+    C->>BT: Batch::current()
+    BT->>DB: SELECT * FROM donation_batches
+    DB-->>BT: batch aktif
+    alt Batch belum ada
+        C-->>B: abort(404) Belum ada batch donasi untuk dilaporkan
+    else Batch tersedia
+        C->>ST: Setting::get(signatory_name)
+        ST->>DB: SELECT setting_value FROM system_settings
+        C->>C: Menyusun nomor laporan dengan roman_month(), periode, tanggal cetak
+        alt type = alternatives
+            C->>AL: Alternative::search(batch, status, sort = code)
+            AL->>DB: SELECT alternatives JOIN donation_batches
+            DB-->>AL: data calon penerima
+            AL-->>C: rows
+        else type = criteria
+            C->>CR: Criterion::all()
+            CR->>DB: SELECT criteria JOIN weight_details
+            C->>CR: Criterion::activeVersion()
+            CR->>DB: SELECT * FROM weight_versions WHERE is_active = 1
+            CR-->>C: kriteria dan versi bobot
+        else type = saw atau decisions
+            C->>S: latestRun(batchId)
+            S->>DB: SELECT FROM calculation_runs WHERE is_latest = 1
+            DB-->>S: perhitungan terakhir
+            opt Ada perhitungan tersimpan
+                C->>S: isStale(batch, run)
+                C->>S: results(runId)
+                S->>DB: SELECT preference_results JOIN alternatives LEFT JOIN donation_decisions
+                DB-->>S: peringkat dan keputusan
+                opt type = saw
+                    C->>S: runMatrix(runId)
+                    S->>DB: SELECT * FROM normalization_results
+                    C->>S: runCriteria(runId)
+                    S->>DB: SELECT normalization_results JOIN criteria
+                end
+            end
+        end
+        C->>BT: Batch::all()
+        C-->>B: view reports/show (pengaturan dan pratinjau lembar A4)
+        B-->>U: Menampilkan pratinjau laporan dengan kop surat dan tanda tangan
+    end
+
+    opt Mengubah pengaturan laporan
+        U->>B: Mengisi nomor, periode, tanggal cetak, penanda tangan, menekan Terapkan ke pratinjau
+        B->>R: GET index.php?r=reports&type=...&number=...&print_date=...
+        R->>C: show()
+        C-->>B: view reports/show dengan pengaturan baru
+    end
+
+    alt Cetak Laporan
+        U->>B: Menekan Cetak Laporan
+        B->>B: window.print() dengan print.css
+        B-->>U: Dialog cetak browser
+    else Simpan PDF
+        U->>B: Menekan Simpan PDF
+        B->>B: window.print() lalu tujuan Simpan sebagai PDF
+        B-->>U: Berkas PDF laporan
+    end
